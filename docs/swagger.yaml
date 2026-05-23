@@ -1,0 +1,56 @@
+basePath: /api/v1
+host: localhost:8080
+info:
+  contact:
+    email: support@your-project.com
+    name: API Support
+    url: https://your-project.com/support
+  description: REST API для управления списком задач с полной Swagger-документацией
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Todo API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      responses:
+        "200":
+          description: API работает
+          schema:
+            additionalProperties: true
+            type: object
+  /todos:
+    get:
+      responses: {}
+      security:
+      - ApiKeyAuth: []
+    post:
+      responses: {}
+      security:
+      - ApiKeyAuth: []
+  /todos/{id}:
+    delete:
+      responses: {}
+      security:
+      - ApiKeyAuth: []
+    get:
+      responses: {}
+      security:
+      - ApiKeyAuth: []
+    put:
+      responses: {}
+      security:
+      - ApiKeyAuth: []
+schemes:
+- http
+- https
+securityDefinitions:
+  ApiKeyAuth:
+    description: 'Введите токен в формате: "Bearer <ваш_токен>". Для теста используйте:
+      Bearer test123'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
